@@ -3,3 +3,102 @@
 
 * Summary
 If you have completed the Getting Started Tutorials you should have seen GameEntities mentioned a few times. So what are GameEntities in a nutshell? That is what this tutorial will focus on.
+
+* The GameEntity Class
+Almost everything in Vortex is a GameEntity. The Map and Camera we created in previous tutorials are 2 examples. However, these 2 are special types of Entities and by themselves may not clearly define an Entity. In general a GameEntity is a class that has update and render abilities. Most also have the ability to move and do collison checks. Presented below is a list of GameEntity types:
+
++ Map
++ Camera
++ Pawn
++ Player
+
+Note that any subclasses of these classes are also GameEntities.
+
+* Why Use Them?
+One of the biggest advantages to using GameEntities is that it allows for easy updating and rendering of all objects in a Game. From Maps to custom Classes, it allows for versatility of all game objects. If you need a GameEntity with specific behavior you can simply create a Class that inherits from a GameEntity and rest assured that there will be no issues with updating or rendering it. We will cover how to create a Custom GameEntity in the Advanced Tutorials. For now I will give an example of how to create an Entity using the Pawn class.
+
+* The Pawn Class
+The Pawn class is one of the base objects that draws to the screen by default. Many custom classes will inherit this class. Without further delay, let's see some sample code:
+
+#+BEGIN_EXAMPLE
+import java.util.ArrayList;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.gameentity.Camera;
+import vortex.gameentity.Map;
+import vortex.gameentity.Pawn;
+import vortex.gameentity.map.BasicMap;
+import vortex.GameEntity;
+
+
+public class TestGame extends GameDriver{
+	
+	private ArrayList<GameEntity> entities = new ArrayList<GameEntity>();
+	
+	private Map gameMap;
+	private Camera gameCamera;
+	private Pawn testPawn;
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+		Game.start();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		gameMap = new BasicMap(800, 800);
+		Game.setGameMap(gameMap);
+		
+		gameCamera = new Camera(gameMap);
+		Game.setGameCamera(gameCamera);
+		
+		testPawn = new Pawn(200, 300, 50, 50);
+		testPawn.setShape("Rectangle");
+		
+		entities.add(gameMap);
+		entities.add(gameCamera);
+		entities.add(testPawn);
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		for(int j = 0; j < entities.size(); j++){
+			entities.get(j).update(gc, i);
+		}
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		for(int i = 0; i < entities.size(); i++){
+			entities.get(i).render(gc, g);
+		}
+	}
+}
+#+END_EXAMPLE
+Not only have we added some code to create a Pawn Entity. We have also made a change from the previous examples. Note =gameMap = new BasicMap(800,800)= sets the map larger than the viewable window. This will allow us demonstrate how a Camera's perspective can work. We will talk about that later. For now let's dissect the code as usual.
+
+The new line =testPawn = new Pawn(200, 300, 50, 50)= creates a new Pawn and sets its coordinates to (200, 300) with a width and height of 50. Note that these coordinates are relative to the origin, not the visible window. For instance our Camera is centered at (400, 400) this means that the visible space is as follows: minX = 75, maxX = 725, minY = 150, maxY = 650. Anything located outside of this box will not be visible by that camera.
+
+The formula to calculate each of these values is as follows: minX = cameraPositonX - (windowWidth/2), maxX = cameraPositionX + (windowWidth/2), minY = cameraPositionY - (windowHeight/2), maxY = cameraPositionY + (windowHeight/2). Applying this to the above example we can see how these values are calculated. minX = 400 - 325 = 75, maxX = 400 + 325 = 725, minY = 400 - 250 = 150, maxY = 400 + 250 = 650.
+
+Understanding these formula's is not necessary, but it can be helpful and it is important to understand how the coordinates are defined.
+
+The next line sets the shape to render. There are various options for shapes and these are visible through the javadoc. Note that if you do not define a shape, nothing will be drawn to the screen.
+
+Lastly, we add the Pawn to the list of Entities for updating and rendering.
+
+* Final Excercises
+Now that our map is bigger than our visible window. Try messing around with the Camera offsets and the position of the Pawn Entity. Attempt to determine if the Entity will be visible with the current values or not. Remember that the camera is constrained to the map and therefore will not display an area outside of the map. Also feel free to increase or decrease the size of the map and guess how it will look.
+
+* Next Steps
+The next step will focus on keyboard input. This tutorial will be written shortly.
