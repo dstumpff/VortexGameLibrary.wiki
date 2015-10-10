@@ -115,4 +115,4 @@ public class TestGame extends GameDriver {
 With that final addition we have fully initialized our game driver. If all went well you should see a black game window with the title "Test Game" that is displaying the current frames per second.
 
 * Next Steps
-The next step is to 
+The next step is [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-A-Map][Creating A Map]].
