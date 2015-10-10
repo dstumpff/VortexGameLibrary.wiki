@@ -184,7 +184,7 @@ The =BackgroundMusic.pause()= method will pause the song currently playing. To r
 In this example pressing the p key will pause the song, pressing the r key will resume a paused song and pressing the s key will stop the song and close the player. You will need to reload your song after this.
 
 * Sound Effects
-Sound Effects in Vortex are a wrapper for the native Java sound libraries. This means that they only support types that Java's libraries supports. The recommended format is a Wave (.wav) file. It does not support mp3 format. To create a Sound Effect we only need to create a SoundEffect object. The below code gives an example:
+Sound Effects in Vortex are a wrapper for the native Java sound libraries. This means that they only support types that Java's libraries supports. The recommended format is a Wave (.wav) file. It does not support mp3 format. The file used in this example is located in VortexGameEngine/sound. To create a Sound Effect we only need to create a SoundEffect object. The below code gives an example:
 
 #+BEGIN_EXAMPLE
 import org.newdawn.slick.GameContainer;
