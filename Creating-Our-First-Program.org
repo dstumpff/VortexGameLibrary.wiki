@@ -113,3 +113,6 @@ public class TestGame extends GameDriver {
 }
 #+END_EXAMPLE
 With that final addition we have fully initialized our game driver. If all went well you should see a black game window with the title "Test Game" that is displaying the current frames per second.
+
+* Next Steps
+The next step is to 
