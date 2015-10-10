@@ -1,5 +1,5 @@
 * Prerequisite Tutorials
-+ 
++ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Project-Setup][Setting Up The Project]]
 
 * Summary
 This tutorial will you show how to setup a game window using the Vortex Game Library. The class created in this tutorial is a wrapper for one of Slick2D's objects. Their website can be found [[http://slick.ninjacave.com/][here]].
