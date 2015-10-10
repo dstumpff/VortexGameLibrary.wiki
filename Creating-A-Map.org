@@ -67,7 +67,7 @@ Let's dissect the rest of the lines we added. =gameMap = new BasicMap(650, 500)=
 This is all the code required to create a map and tell the game container to use that map. There will be no visual difference from the example in [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-Our-First-Program][Creating Our First Program]], but it is necessary to create a map in order to use this Library properly. Note that the order of =Game.setGameMap()= and =entities.add()= is not important as long as it is in the init() method.
 
 * Types Of Maps
-There are different types of maps available such as a Tilemap. There will be a tutorial of how to create a Tilemap later.
+There are different types of maps available such as a Tilemap. There will be a tutorial of how to create a Tilemap later. In the mean time you can look through the Javadoc to get an idea of how to use one. You should also be able to view the source from the Vortex jar directly. You can not edit the code however.
 
 * Next Steps
 The next step is to
