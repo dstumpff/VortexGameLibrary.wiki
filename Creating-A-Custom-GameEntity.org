@@ -292,4 +292,4 @@ One last thing to note, by default Pawns do not have a Camera attached. If you t
 Now that we have stuff in our map and a moving Entity. Mess around with your code and try to create your own custom behavior. Feel free to mess with the size of the Map, the offsets of the Camera, the position of your Entities, whatever.
 
 * Next Steps
-The next step is to use our Custom Entity and assign it keyboard input.
+The next step is to use our Custom Entity and assign it [[https://github.com/dstumpff/VortexGameLibrary/wiki/Keyboard-Input][Keyboard Input]].
