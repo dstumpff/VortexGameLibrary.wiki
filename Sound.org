@@ -5,4 +5,301 @@
 Sound is very important to most any game. Vortex allows for easy use of sound in you project. There are 2 types of Sound in Vortex, the background music and individual sound effects. This tutorial will cover both and give examples of how to use them.
 
 * Background Music
-To setup sound in Vortex it is best to create a Source Folder in you project workspace. In Eclipse you can do this  like so: right click the project->New->Source Folder. I suggest naming it sound and then click ok. You will need to import sound clips into this source folder by right clicking the project->Import->General->File System. Then add any files you wish into this folder. Some demo files are provided in VortexGameEngine/sound
+To setup sound in Vortex it is best to create a Source Folder in you project workspace. In Eclipse you can do this  like so: right click the project->New->Source Folder. I suggest naming it sound and then click ok. You will need to import sound clips into this source folder by right clicking the source folder->Import->General->File System. Then add any files you wish into this folder. Some demo files are provided in VortexGameEngine/sound folder.
+
+The background music in Java supports mp3 files.
+
+Once you have your sound files imported loading them into your project is very simple. Here is some example code:
+#+BEGIN_EXAMPLE
+import javazoom.jl.decoder.JavaLayerException;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.sound.BackgroundMusic;
+
+
+public class SoundTest extends GameDriver{
+	
+	public static void main(String[] args){
+		gameDriver = new SoundTest();
+		Game.setDriver(gameDriver);
+		Game.initGame("Sound Test");
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.start();
+	}
+	
+	@Override
+	public void init(GameContainer gc) {
+		//Load demo song into player
+		BackgroundMusic.loadSong("01.-title.mp3");
+		
+		try {
+			//Play song once
+			BackgroundMusic.play(0);
+		} catch (JavaLayerException e) {
+			e.printStackTrace();
+		}
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
+This example shows how you load a song using the =BackgroundMusic.loadSong()= method. Note that my file was located in the sound source folder, but I didn't have to tell the project that, it already knew where to look for it. If you put it in a package however, you will need to tell it to look in that package using relative paths.
+
+The =BackgroundMusic.play(0)= method will play the song once, but then it will need to be reloaded and played. There is a way to loop a song. To do this simple replace =BackgroundMusic.play(0)= with =BackgroundMusic.play(BackgroundMusic.LOOP_CONTINUOUSLY)=. This will loop the currently loaded song until you tell it to stop. There is currently no way to loop a set number of times.
+
+** Playing From A Queue
+Vortex also allows you to define a queue of songs to play and then play all of them in order. To do this follow the example code:
+
+#+BEGIN_EXAMPLE
+import javazoom.jl.decoder.JavaLayerException;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.sound.BackgroundMusic;
+
+
+public class SoundTest extends GameDriver{
+	
+	public static void main(String[] args){
+		gameDriver = new SoundTest();
+		Game.setDriver(gameDriver);
+		Game.initGame("Sound Test");
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.start();
+	}
+	
+	@Override
+	public void init(GameContainer gc) {
+		//Add 2 Songs to the queue
+		BackgroundMusic.addSongToQueue("01.-title.mp3");
+		BackgroundMusic.addSongToQueue("08.-bonus-level.mp3");
+		
+		try {
+			//Play each song in order
+			BackgroundMusic.playAllInQueue();
+		} catch (JavaLayerException e) {
+			e.printStackTrace();
+		}
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
+The methods that allow this are =BackgroundMusic.addSongToQueue()= and =BackgroundMusic.playAllInQueue()=. The first method allows you to store the paths of songs in a queue, once the =playAllInQueue()= method is called it will begin playing starting with the first song in the queue. The songs are not loaded until they are played, this means you can store as many songs as you want in the queue without consuming very much memory.
+
+** Pausing, Stopping And Resuming
+A really nice feature of Vortex is the ability to easily pause, stop and resume your sound. The below code gives an example of how to do this:
+
+#+BEGIN_EXAMPLE
+import javazoom.jl.decoder.JavaLayerException;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+import org.newdawn.slick.Input;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.input.KeyInput;
+import vortex.sound.BackgroundMusic;
+
+
+public class SoundTest extends GameDriver{
+	
+	public static void main(String[] args){
+		gameDriver = new SoundTest();
+		Game.setDriver(gameDriver);
+		Game.initGame("Sound Test");
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.start();
+	}
+	
+	@Override
+	public void init(GameContainer gc) {
+		//Add 2 Songs to the queue
+		BackgroundMusic.addSongToQueue("01.-title.mp3");
+		BackgroundMusic.addSongToQueue("08.-bonus-level.mp3");
+		
+		KeyInput.addInputCommand("Pause", Input.KEY_P, 0);
+		KeyInput.addInputCommand("Resume", Input.KEY_R, 0);
+		KeyInput.addInputCommand("Stop", Input.KEY_S, 0);
+		
+		try {
+			//Play each song in order
+			BackgroundMusic.playAllInQueue();
+		} catch (JavaLayerException e) {
+			e.printStackTrace();
+		}
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		
+		//Pause background music
+		if(KeyInput.get("Pause").getKeyDown()){
+			BackgroundMusic.pause();
+		}
+		
+		//Resume background music
+		if(KeyInput.get("Resume").getKeyDown()){
+			BackgroundMusic.resume();
+		}
+		
+		if(KeyInput.get("Stop").getKeyDown()){
+			//Stops and closes the Player
+			BackgroundMusic.close();
+		}
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
+The =BackgroundMusic.pause()= method will pause the song currently playing. To resume a paused song call =BackgroundMusic.resume()=. The =BackgroundMusic.close()= method stops the song and closes the player, once this method is called a song can not be resumed.
+
+In this example pressing the p key will pause the song, pressing the r key will resume a paused song and pressing the s key will stop the song and close the player. You will need to reload your song after this.
+
+* Sound Effects
+Sound Effects in Vortex are a wrapper for the native Java sound libraries. This means that they only support types that Java's libraries supports. The recommended format is a Wave (.wav) file. It does not support mp3 format. To create a Sound Effect we only need to create a SoundEffect object. The below code gives an example:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+import org.newdawn.slick.Input;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.input.KeyInput;
+import vortex.sound.SoundEffect;
+
+
+public class SoundTest extends GameDriver{
+	
+	private SoundEffect testSound;
+	
+	public static void main(String[] args){
+		gameDriver = new SoundTest();
+		Game.setDriver(gameDriver);
+		Game.initGame("Sound Test");
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.start();
+	}
+	
+	@Override
+	public void init(GameContainer gc) {
+		KeyInput.addInputCommand("Play Sound", Input.KEY_ENTER, 0);
+		
+		//Load the sound effect
+		testSound = new SoundEffect("TestEffect.wav");
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		if(KeyInput.get("Play Sound").getKeyDown()){
+			//Play the sound effect
+			testSound.playSoundEffect();
+		}
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
+Sound effects are loaded in the same method as background music, except that the path is given in the constructor. To play this sound effect just press the enter key. You will notice that a sound effect can be played many times, but only needs to be loaded once. Also, if the =playSoundEffect()= method is called when it is already playing nothing will happen. There is also a loop function, the =loopSoundEffect()= method will loop the sound until the =stop()= method is called. The =stop()= method will stop the sound but not close the stream, so you can play the sound again by calling =playSoundEffect()=.
+
+** Pausing, Stopping and Resuming
+Sound effects can be paused stopped and resumed just like background music. Let's see an example:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+import org.newdawn.slick.Input;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.input.KeyInput;
+import vortex.sound.SoundEffect;
+
+
+public class SoundTest extends GameDriver{
+	
+	private SoundEffect testSound;
+	
+	public static void main(String[] args){
+		gameDriver = new SoundTest();
+		Game.setDriver(gameDriver);
+		Game.initGame("Sound Test");
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.start();
+	}
+	
+	@Override
+	public void init(GameContainer gc) {
+		KeyInput.addInputCommand("Play Sound", Input.KEY_ENTER, 0);
+		KeyInput.addInputCommand("Pause", Input.KEY_P, 0);
+		KeyInput.addInputCommand("Resume", Input.KEY_R, 0);
+		KeyInput.addInputCommand("Close", Input.KEY_S, 0);
+		
+		//Load the sound effect
+		testSound = new SoundEffect("TestEffect.wav");
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		if(KeyInput.get("Play Sound").getKeyDown()){
+			//Play the sound effect
+			testSound.playSoundEffect();
+		}
+		
+		//Pause the sound
+		if(KeyInput.get("Pause").getKeyDown()){
+			testSound.pauseSoundEffect();
+		}
+		
+		//Resume the sound
+		if(KeyInput.get("Resume").getKeyDown()){
+			testSound.resumeSoundEffect();
+		}
+		
+		//Close the sound
+		if(KeyInput.get("Close").getKeyDown()){
+			testSound.close();
+		}
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
+In this example pressing p when the sound is playing will pause it, pressing r will resume it and pressing s will close the sound effect. The =pauseSoundEffect()= and =resumeSoundEffect()= work just like the ones in BackgroundMusic. The =close()= method will close the stream and prevent it from playing again.
+
+*Next steps
+This is the last tutorial for the moment, more will be added as development progresses.
