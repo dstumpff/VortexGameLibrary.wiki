@@ -1,0 +1,5 @@
+* Prerequisite Tutorials
++ Getting Started Tutorials
+
+* Summary
+If you have completed the Getting Started Tutorials you should have seen GameEntities mentioned a few times. So what are GameEntities in a nutshell? That is what this tutorial will focus on.
