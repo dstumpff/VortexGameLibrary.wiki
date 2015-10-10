@@ -1,5 +1,5 @@
 * Summary
-This tutorial will you show how to setup a game window using the Vortex Game Library.
+This tutorial will you show how to setup a game window using the Vortex Game Library. The class created in this tutorial is a wrapper for one of Slick2D's objects. Their website can be found [[http://slick.ninjacave.com/][here]].
 
 * Creating The Driver
 All applications in Vortex require a GameDriver class in order to run. To create a GameDriver class simply have that class extend GameDriver. Below is an example of a create GameDriver class:
@@ -71,3 +71,42 @@ public class TestGame2 extends GameDriver {
 }
 #+END_EXAMPLE
 Let's walk through what each line is doing. First =Game.setDriver(gameDriver);= will link your driver as the driver to use for the game. =Game.initGame("Test Game");= will create the game container. =Game.setGameWindowSize(650, 500);= will create a game window with width = 650 and height = 500. =Game.getAppGameContainer().setShowFPS(true);= and =Game.getAppGameContainer().setTargetFrameRate(60);= will show the frame per second in the frame and set the target frame rate to 60 respectively. The AppGameContainer has many more options, feel free to check up on these at the [[http://slick.ninjacave.com/javadoc/][Slick2D javadoc page]].
+
+* Running The Game Container
+If you tried to run that last example you would notice that nothing interesting happened. This is because we have not told the Game Container to start. In order to start our game and have a window appear we must call one last method, =Game.start()=. This method will tell the Game Container to run our game loop and create our window. The last and complete example is located below:
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+
+public class TestGame2 extends GameDriver {
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame2();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+		Game.start();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
+With that final addition we have fully initialized our game driver. If all went well you should see a black game window with the title "Test Game" that is displaying the current frames per second.
