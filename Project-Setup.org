@@ -70,3 +70,4 @@ public class TestGame2 extends GameDriver {
 	}
 }
 #+END_EXAMPLE
+Let's walk through what each line is doing. First =Game.setDriver(gameDriver);= will link your driver as the driver to use for the game. =Game.initGame("Test Game");= will create the game container. =Game.setGameWindowSize(650, 500);= will create a game window with width = 650 and height = 500. =Game.getAppGameContainer().setShowFPS(true);= and =Game.getAppGameContainer().setTargetFrameRate(60);= will show the frame per second in the frame and set the target frame rate to 60 respectively. The AppGameContainer has many more options, feel free to check up on these at the [[http://slick.ninjacave.com/javadoc/][Slick2D javadoc page]].
