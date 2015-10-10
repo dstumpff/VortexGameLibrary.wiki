@@ -1,0 +1,72 @@
+* Summary
+This tutorial will you show how to setup a game window using the Vortex Game Library.
+
+* Creating The Driver
+All applications in Vortex require a GameDriver class in order to run. To create a GameDriver class simply have that class extend GameDriver. Below is an example of a create GameDriver class:
+
+#+BEGIN_EXAMPLE 
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.GameDriver;
+
+public class TestGame2 extends GameDriver {
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame2();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
+It is important to note the 3 methods that are required by TestGame. These are init(), update(), and render(). Do not worry about GameContainer or Graphics as they will not be used anywhere outside of these 3 methods. The init() method is called once when the game is started. This is generally where objects that are needed at launch time will be created. Both the update() and render() methods are called continuously when the game is started. update() will handle movement/behavior of objects and render() will handle what is drawn to the screen.
+* Initializing The Driver
+Now that we have our GameDriver created we will need to setup the driver in order to run the game. Below is an example of how to setup our driver:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+
+public class TestGame2 extends GameDriver {
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame2();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		
+	}
+}
+#+END_EXAMPLE
