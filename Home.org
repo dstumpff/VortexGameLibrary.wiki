@@ -6,5 +6,6 @@ The VortexGameLibrary is a collection of various objects to make simple 2D game 
 Let's get into how to use this library. Below is a list of tutorials and how to use various objects found in this library.
 
 * Getting Started
-|+ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Project-Setup][Setting Up The Project]]|+ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-Our-First-Program][Creating Our First Program]]|+ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-A-Map][Creating A Map]]
+|+ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Project-Setup][Setting Up The Project]]|+ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-Our-First-Program][Creating Our First Program]]
+|+ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-A-Map][Creating A Map]]
 |+ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-A-Camera][Creating a Camera]]
