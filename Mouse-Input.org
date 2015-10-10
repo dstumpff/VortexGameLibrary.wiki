@@ -103,4 +103,4 @@ You can see that the =getX()= and =getY()= methods tell you what pixel the curso
 That is the basics of mouse input in Vortex. Note that currently it may not work well with adjusting the x and y values with the Camera. For this reason, I suggest only using it for simple events like firing, that don't depend on where it was pressed, until this is improved.
 
 * Next Steps
-The next topic to cover is Sound.
+The next topic to cover is [[https://github.com/dstumpff/VortexGameLibrary/wiki/Sound][Sound]].
