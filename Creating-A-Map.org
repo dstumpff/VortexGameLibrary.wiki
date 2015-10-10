@@ -4,3 +4,64 @@
 
 * Summary
 This tutorial will teach you how to create a Map in the Vortex Game Library. A Map object is required for a Vortex game to work properly. To take full advantage of entities you should have a Map. Note that a basic map will not render anything, but it acts as your current scene and is required to use objects such as the Camera.
+
+* Create A Map Object
+The below code will show how to create a BasicMap:
+
+#+BEGIN_EXAMPLE
+import java.util.ArrayList;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.gameentity.Map;
+import vortex.gameentity.map.BasicMap;
+import vortex.GameEntity;
+
+
+public class TestGame extends GameDriver{
+	
+	private ArrayList<GameEntity> entities = new ArrayList<GameEntity>();
+	
+	private Map gameMap;
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+		Game.start();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		gameMap = new BasicMap(650, 500);
+		Game.setGameMap(gameMap);
+		
+		entities.add(gameMap);
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		for(int j = 0; j < entities.size(); j++){
+			entities.get(j).update(gc, i);
+		}
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		for(int i = 0; i < entities.size(); i++){
+			entities.get(i).render(gc, g);
+		}
+	}
+}
+#+END_EXAMPLE
+As you can see we have created an ArrayList of GameEntities. We will go over what a GameEntity is in more detail in a later tutorial, but it should be noted that a Map is a GameEntity. The advantage of using a list to store our GameEntities is that we will not have to add each GameEntity into the render() and update() methods by hand. When we add a GameEntity to the list, it will be updated and rendered automatically.
+
+Let's dissect the rest of the lines we added. =gameMap = new BasicMap(650, 500)= creates our map at the location (0,0) with width = 650 and height = 500. =Game.setGameMap(gameMap)= tells the Game Container that we want gameMap to be the map used by our game. This is important and must be set or the program will crash. =entities.add(gameMap)= will add the map into the list of Entities. This allows it to be rendered and updated by the code in update() and render().
+
+This is all the code required to create a map and tell the game container to use that map. There will be no visual difference from the example in [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-Our-First-Program][Creating Our First Program]], but it is necessary to create a map in order to use this Library properly.
