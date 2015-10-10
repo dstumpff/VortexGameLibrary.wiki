@@ -12,4 +12,4 @@ This method may be specific to Eclipse, but other development environments likel
 To complete the setup add the the library to your build path by clicking add library and choosing the appropriate library.
 
 * Next Steps
-Once you have Completed these steps test that it works by moving onto the next tutorial 
+Once you have Completed these steps test that it works by moving onto the next tutorial [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-Our-First-Program][Creating Our First Program]]
