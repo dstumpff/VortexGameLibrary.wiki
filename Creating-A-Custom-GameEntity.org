@@ -258,8 +258,9 @@ public class TestGame extends GameDriver{
 		
 		cusPawn = new CustomPawn(200, 200, 50, 50);
 		cusPawn.setShape("Ellipse");
-		Game.setGameCamera(cusPawn.getCamera()); //Set the Game Camera to cusPawn's Camera
 		
+                //Set the Game Camera to cusPawn's Camera
+                Game.setGameCamera(cusPawn.getCamera()); 
 		
 		entities.add(gameMap);
 		entities.add(gameCamera);
