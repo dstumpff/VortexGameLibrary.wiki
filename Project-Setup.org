@@ -1,0 +1,14 @@
+* Ways To Setup Project
+There are 2 ways to setup a Vortex project. The first way is to add the jars into the specific project you want to work with. The other way is to create a User Library and add this User Library to any project that will use Vortex. The second method is recommended as it allows for much faster project setup in the future. However, we will go through both methods.
+
+* Method 1 (Add Jars Directly)
+This method is very simple. First create your java project in your favorite development environment (for these tutorials I will demonstrate how to set it up in Eclipse). You will then need to add the jars from the release folder found in VortexGameEngine/release/jars. Add all of these jars to your project build path. For the Slick2D jar you will also need to set a native library location. These can be found in VortexGameEngine/release/natives. Pick the native for you platform and your project should now be ready to go.
+
+*Setup in Eclipse:* right click on your project and go to properties. Then click on Java Build Path and add the jars into that location. To add the native to Slick2D click on the arrow next to the Slick2D jar you have added and click on the native library location subfolder. Click edit and set the location to the native folder for your platform.
+
+* Method 2 (Create a User Library)
+This method may be specific to Eclipse, but other development environments likely have a similar feature. For this method we will define a User Library that contains all the jars needed. To do this in Eclipse go to project->properties then go to Java Build Path and click add Library. Choose the User Library option and click next. Click user libraries and then click the New button. Name the library whatever you choose and click ok. Now add all the jars located in VortexGameEngine/release/jars into the library. Lastly, add the native to the Slick2D jar as described in Method 1.
+
+To complete the setup add the the library to your build path by clicking add library and choosing the appropriate library.
+
+Once you have Completed these steps test that it works by moving onto the next tutorial 
