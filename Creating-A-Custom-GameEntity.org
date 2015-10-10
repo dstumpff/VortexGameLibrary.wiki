@@ -286,7 +286,7 @@ public class TestGame extends GameDriver{
 #+END_EXAMPLE
 With this example you will notice that the Game Camera is no longer centered on the map, but on the CustomEntity instance instead. At first the Camera may not move in this example, that is because the Camera is constrained to the Map and so will wait until the Entity is at the Camera's center before updating. However, give it time and you will notice that testPawn will appear to be moving instead of cusPawn. It is helpful to understand that cusPawn is actually moving and not the testPawn, but because the Camera is focused on it, it will appear that testPawn is moving. 
 
-One last thing to note, by default Pawns do not have a Camera attached. If you try to assign the Game Camera to an Entity that does not have a Camera the game will likely crash. One way to be safe is to use the =useDefaultCamera()= method found in all GameEntities, this will create a Camera at the center of our Entity, like we did above, and prevent an error from occuring.
+One last thing to note, by default Pawns do not have a Camera attached. If you try to assign the Game Camera to an Camera that has not been created the game will likely crash. One way to be safe is to use the =useDefaultCamera()= method found in all GameEntities, this will create a Camera at the center of our Entity, like we did above, and prevent an error from occuring.
 
 * Final Excercises
 Now that we have stuff in our map and a moving Entity. Mess around with your code and try to create your own custom behavior. Feel free to mess with the size of the Map, the offsets of the Camera, the position of your Entities, whatever.
