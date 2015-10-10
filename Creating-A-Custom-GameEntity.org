@@ -1,3 +1,292 @@
 * Prerequisite Tutorials
 + Getting Started Tutorials
 + [[https://github.com/dstumpff/VortexGameLibrary/wiki/What-Are-GameEntities%3F][What Are GameEntities?]]
+
+* Summary
+This tutorial will show how to properly create a custom GameEntity by inheriting from the Pawn class. Note that you can also inherit from any of the other GameEntity subclasses or the GameEntity classs itself. For this tutorial though, a Pawn is what we want since we want to see something on the screen.
+
+* Creating The Class
+In order to create a custom GameEntity the first thing to do is inherit from a GameEntity class. As stated above in this tutorial we will be using Pawn. Below is sample code to show how to create the class:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.gameentity.Pawn;
+
+
+public class CustomPawn extends Pawn{
+	
+	public CustomPawn(float x, float y, float width, float height){
+		super(x, y, width, height);
+	}
+	
+	@Override
+	public void init(GameContainer gc){
+		
+	}
+	
+	@Override
+	public void update(GameContainer gc, int i){
+	
+	}
+	
+	@Override
+	public void render(GameContainer gc, Graphics g){
+		
+	}
+}
+#+END_EXAMPLE
+Notice that the 3 methods init(), update() and render() can be overridden. This is how custom behavior will be defined for any GameEntity. I find that the init() method is not useful because of constructors, but you are free to use it if you want. Remember to call it from inside the main init() function or it defeats the purpose.
+
+* Create Behavior
+Now that we have our CustomEntity, let's make it do something useful. First, we are not going to change the default render behavior of the Pawn Entity, so we will add =super.render(gc, g)= to retain the default behavior. Next we are going to assign some basic behavior. To do this we will work in the update() method. Below is sample code that creates the custom behavior:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.gameentity.Pawn;
+
+
+public class CustomPawn extends Pawn{
+	
+	protected int delayTimeHolder = 30;
+	protected int delayTime = delayTimeHolder;
+	
+	public CustomPawn(float x, float y, float width, float height){
+		super(x, y, width, height);
+	}
+	
+	@Override
+	public void init(GameContainer gc){
+		
+	}
+	
+	@Override
+	public void update(GameContainer gc, int i){
+		if(delayTime <= 0){
+			delayTime = delayTimeHolder;
+			
+			this.setX(this.getX() + 5);
+		}
+		
+		delayTime--;
+		
+		super.update(gc, i);
+	}
+	
+	@Override
+	public void render(GameContainer gc, Graphics g){
+		super.render(gc, g);
+	}
+}
+#+END_EXAMPLE
+This helps illustrate that the update and render methods are called every frame. This behavior will move the x position of the Entity by 5 every 30 frames. Keep in mind that this is regardless of frame rate, but changing frame rate will change how quick or slow it moves. For instance if we were at 60 fps, then the Entity would move 5 pixels every 1/2 second.
+
+Also note where we called the =super.update(gc, i)= method after our code. In native java we would call this at the beginning of the method, however for GameEntities it is essential that we call it after creating our custom code or the Entity may not work properly. This will take some getting used to, but it's consistent throughout. This also applies the the render method if we add custom render code.
+
+* Create An Instance
+Now that we have our CustomEntity defined we will want to use it in our game. To do this we will need to create an instance in our main code and add it to our list of entities. Below is sample code:
+
+#+BEGIN_EXAMPLE
+import java.util.ArrayList;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.gameentity.Camera;
+import vortex.gameentity.Map;
+import vortex.gameentity.Pawn;
+import vortex.gameentity.map.BasicMap;
+import vortex.GameEntity;
+
+
+public class TestGame extends GameDriver{
+	
+	private ArrayList<GameEntity> entities = new ArrayList<GameEntity>();
+	
+	private Map gameMap;
+	private Camera gameCamera;
+	private Pawn testPawn;
+	private CustomPawn cusPawn;
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+		Game.start();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		gameMap = new BasicMap(800, 800);
+		Game.setGameMap(gameMap);
+		
+		gameCamera = new Camera(gameMap);
+		Game.setGameCamera(gameCamera);
+		
+		testPawn = new Pawn(200, 300, 50, 50);
+		testPawn.setShape("Rectangle");
+		
+		cusPawn = new CustomPawn(200, 200, 50, 50);
+		cusPawn.setShape("Ellipse");
+		
+		
+		entities.add(gameMap);
+		entities.add(gameCamera);
+		entities.add(testPawn);
+		entities.add(cusPawn);
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		for(int j = 0; j < entities.size(); j++){
+			entities.get(j).update(gc, i);
+		}
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		for(int i = 0; i < entities.size(); i++){
+			entities.get(i).render(gc, g);
+		}
+	}
+}
+#+END_EXAMPLE
+You should see our old Pawn Entity as well as our new CustomEntity at (200, 200). The CustomEntity will move 5 pixels to the right every 30 frames. You may have noticed that movement seems very stiff, this is for 2 reasons. One we are only moving 5 pixels every 30 frames, this by nature will seem stiff. The second reason this looks stiff is because this is not the proper way to move a GameEntity. We will cover the proper way when we get into keyboard input.
+
+* Assigning A Camera
+Now that we have a moving entity we can see how a camera can be used properly. The first thing we will need to do is create a Camera and attach it to the GameEntity. This can be done in the main code, but it is best to do it in the CustomEntity itself. Once we create this camera and attach it, we can assign the Game Camera to it and as it moves the camera will follow. Pretty Cool right! Let's see that code:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.gameentity.Camera;
+import vortex.gameentity.Pawn;
+
+
+public class CustomPawn extends Pawn{
+	
+	protected int delayTimeHolder = 30;
+	protected int delayTime = delayTimeHolder;
+	protected Camera theCamera;
+	
+	public CustomPawn(float x, float y, float width, float height){
+		super(x, y, width, height);
+		theCamera = new Camera(this);
+		this.attachCamera(theCamera);
+	}
+	
+	@Override
+	public void init(GameContainer gc){
+		
+	}
+	
+	@Override
+	public void update(GameContainer gc, int i){
+		if(delayTime <= 0){
+			delayTime = delayTimeHolder;
+			
+			this.setX(this.getX() + 5);
+		}
+		
+		delayTime--;
+		
+		super.update(gc, i);
+	}
+	
+	@Override
+	public void render(GameContainer gc, Graphics g){
+		super.render(gc, g);
+	}
+}
+#+END_EXAMPLE
+This example creates the Camera and attaches it. However, we now need to assign the Game Camera to this new Camera. The best place for this is in the main code:
+
+#+BEGIN_EXAMPLE
+import java.util.ArrayList;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.gameentity.Camera;
+import vortex.gameentity.Map;
+import vortex.gameentity.Pawn;
+import vortex.gameentity.map.BasicMap;
+import vortex.GameEntity;
+
+
+public class TestGame extends GameDriver{
+	
+	private ArrayList<GameEntity> entities = new ArrayList<GameEntity>();
+	
+	private Map gameMap;
+	private Camera gameCamera;
+	private Pawn testPawn;
+	private CustomPawn cusPawn;
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+		Game.start();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		gameMap = new BasicMap(800, 800);
+		Game.setGameMap(gameMap);
+		
+		gameCamera = new Camera(gameMap);
+		Game.setGameCamera(gameCamera);
+		
+		testPawn = new Pawn(200, 300, 50, 50);
+		testPawn.setShape("Rectangle");
+		
+		cusPawn = new CustomPawn(200, 200, 50, 50);
+		cusPawn.setShape("Ellipse");
+		Game.setGameCamera(cusPawn.getCamera()); //Set the Game Camera to cusPawn's Camera
+		
+		
+		entities.add(gameMap);
+		entities.add(gameCamera);
+		entities.add(testPawn);
+		entities.add(cusPawn);
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		for(int j = 0; j < entities.size(); j++){
+			entities.get(j).update(gc, i);
+		}
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		for(int i = 0; i < entities.size(); i++){
+			entities.get(i).render(gc, g);
+		}
+	}
+}
+#+END_EXAMPLE
+With this example you will notice that the Game Camera is no longer centered on the map, but on the CustomEntity instance instead. At first the Camera may not move in this example, that is because the Camera is constrained to the Map and so will wait until the Entity is at the Camera's center before updating. However, give it time and you will notice that testPawn will appear to be moving instead of cusPawn. It is helpful to understand that cusPawn is actually moving and not the testPawn, but because the Camera is focused on it, it will appear that testPawn is moving.
+
+* Final Excercises
+Now that we have stuff in our map and a moving Entity. Mess around with your code and try to create your own custom behavior. Feel free to mess with the size of the Map, the offsets of the Camera, the position of your Entities, whatever.
+
+* Next Steps
+The next step is to use our Custom Entity and assign it keyboard input.
