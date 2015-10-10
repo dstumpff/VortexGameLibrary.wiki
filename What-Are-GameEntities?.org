@@ -15,7 +15,7 @@ Almost everything in Vortex is a GameEntity. The Map and Camera we created in pr
 Note that any subclasses of these classes are also GameEntities.
 
 * Why Use Them?
-One of the biggest advantages to using GameEntities is that it allows for easy updating and rendering of all objects in a Game. From Maps to custom Classes, it allows for versatility of all game objects. If you need a GameEntity with specific behavior you can simply create a Class that inherits from a GameEntity and rest assured that there will be no issues with updating or rendering it. We will cover how to create a Custom GameEntity in the Advanced Tutorials. For now I will give an example of how to create an Entity using the Pawn class.
+One of the biggest advantages to using GameEntities is that it allows for easy updating and rendering of all objects in a Game. From Maps to custom Classes, it allows for versatility of all game objects. If you need a GameEntity with specific behavior you can simply create a Class that inherits from a GameEntity and rest assured that there will be no issues with updating or rendering it. We will cover how to create a Custom GameEntity in the next tutorial. For now I will give an example of how to create an Entity using the Pawn class.
 
 * The Pawn Class
 The Pawn class is one of the base objects that draws to the screen by default. Many custom classes will inherit this class. Without further delay, let's see some sample code:
