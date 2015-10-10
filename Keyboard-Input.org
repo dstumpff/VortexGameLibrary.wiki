@@ -1,0 +1,439 @@
+* Prerequisite Tutorials
++ Getting Started
++ [[https://github.com/dstumpff/VortexGameLibrary/wiki/What-Are-GameEntities%3F][What Are GameEntities]]
++ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-A-Custom-GameEntity][Creating A Custom GameEntity]]
+
+* Summary
+This tutorial will cover the proper way to handle key input and how to create KeyInputCommands and how to use them to handle input from the keyboard.
+
+* KeyInputCommand
+In Vortex, we handle key input using a KeyInputCommand. This allows us to bind a key with a particular name. This can help us keep track of all possible key actions. Creating a KeyInputCommand is very easy just type the following in your main code:
+=KeyInput.addInputCommand("Move+X", Input.KEY_RIGHT, 0)=.
+ The first parameter is the name of the command, this will be important for lookup later. The second parameter is the actual key binding, in this case the right arrow key. The last parameter is a value for the command, often this can be 0, but having a value can sometimes be helpful.
+
+Note that KeyInput is a static class, this means that this method can be called from anywhere in your code. Use this to your advantage. There isn't a suggested place to put these commands, it is really up to you.
+
+* Create KeyInputCommands
+We will cover how to move our CustomPawn using key input. The first step is to define all our movement keys. Follow this sample code to setup the key input:
+
+#+BEGIN_EXAMPLE
+import java.util.ArrayList;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+import org.newdawn.slick.Input;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.gameentity.Camera;
+import vortex.gameentity.Map;
+import vortex.gameentity.Pawn;
+import vortex.gameentity.map.BasicMap;
+import vortex.input.KeyInput;
+import vortex.GameEntity;
+
+
+public class TestGame extends GameDriver{
+	
+	private ArrayList<GameEntity> entities = new ArrayList<GameEntity>();
+	
+	private Map gameMap;
+	private Camera gameCamera;
+	private Pawn testPawn;
+	private CustomPawn cusPawn;
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+		Game.start();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		gameMap = new BasicMap(800, 800);
+		Game.setGameMap(gameMap);
+		
+		gameCamera = new Camera(gameMap);
+		Game.setGameCamera(gameCamera);
+		
+		testPawn = new Pawn(200, 300, 50, 50);
+		testPawn.setShape("Rectangle");
+		
+		cusPawn = new CustomPawn(200, 200, 50, 50);
+		cusPawn.setShape("Ellipse");
+		Game.setGameCamera(cusPawn.getCamera());
+		
+		//The KeyInputCommands
+		KeyInput.addInputCommand("Move+X", Input.KEY_RIGHT, 0);
+		KeyInput.addInputCommand("Move-X", Input.KEY_LEFT, 0);
+		KeyInput.addInputCommand("Move+Y", Input.KEY_DOWN, 0);
+		KeyInput.addInputCommand("Move-Y", Input.KEY_UP, 0);
+		
+		entities.add(gameMap);
+		entities.add(gameCamera);
+		entities.add(testPawn);
+		entities.add(cusPawn);
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		for(int j = 0; j < entities.size(); j++){
+			entities.get(j).update(gc, i);
+		}
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		for(int i = 0; i < entities.size(); i++){
+			entities.get(i).render(gc, g);
+		}
+	}
+}
+#+END_EXAMPLE
+With these 4 added lines we have the ability to know when any of the arrows are pressed or released. This is important in handling key input for Vortex. Notice how our "Move+Y" is assigned to down and "Move-Y" is assigned to up. This is because we are using standard 2D-graphics coordinates where the Y-axis is inverted. 
+
+* Setup CustomPawn
+Now that we have these assigned we will go into our CustomPawn and make some changes:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.gameentity.Camera;
+import vortex.gameentity.Pawn;
+
+
+public class CustomPawn extends Pawn{
+	//Created movement booleans
+	protected boolean left, right, up, down;
+	
+	public CustomPawn(float x, float y, float width, float height){
+		super(x, y, width, height);
+		theCamera = new Camera(this);
+		this.attachCamera(theCamera);
+                //Assigned movement booleans to false
+		left = right = up = down = false;
+	}
+	
+	@Override
+	public void init(GameContainer gc){
+		
+	}
+	
+	@Override
+	public void update(GameContainer gc, int i){
+		
+		super.update(gc, i);
+	}
+	
+	@Override
+	public void render(GameContainer gc, Graphics g){
+		super.render(gc, g);
+	}
+}
+#+END_EXAMPLE
+We have added 4 booleans to our CustomPawn class. These will help determine which direction to move. The next step is to set our booleans based on what key(s) are pressed. This part is a little meaty so we go through it in chunks:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.gameentity.Camera;
+import vortex.gameentity.Pawn;
+import vortex.input.KeyInput;
+
+
+public class CustomPawn extends Pawn{
+	
+	protected boolean left, right, up, down;
+	
+	public CustomPawn(float x, float y, float width, float height){
+		super(x, y, width, height);
+		theCamera = new Camera(this);
+		this.attachCamera(theCamera);
+		left = right = up = down = false;
+	}
+	
+	@Override
+	public void init(GameContainer gc){
+		
+	}
+	
+	@Override
+	public void update(GameContainer gc, int i){
+		
+		if(KeyInput.keyCommandExists("Move+X")){
+			if(KeyInput.get("Move+X").getKeyDown()){
+				right = true;
+			}
+			else if(KeyInput.get("Move+X").getKeyUp()){
+				right = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move-X")){
+			if(KeyInput.get("Move-X").getKeyDown()){
+				left = true;
+			}
+			else if(KeyInput.get("Move-X").getKeyUp()){
+				left = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move+Y")){
+			if(KeyInput.get("Move+Y").getKeyDown()){
+				down = true;
+			}
+			else if(KeyInput.get("Move+Y").getKeyUp()){
+				down = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move-Y")){
+			if(KeyInput.get("Move-Y").getKeyDown()){
+				up = true;
+			}
+			else if(KeyInput.get("Move-Y").getKeyUp()){
+				up = false;
+			}
+		}
+		
+		super.update(gc, i);
+	}
+	
+	@Override
+	public void render(GameContainer gc, Graphics g){
+		super.render(gc, g);
+	}
+}
+#+END_EXAMPLE
+Note that we are checking if each command exists before checking anything else. This is not necessary, but it is recommended in case you spell the command wrong or you forgot to create it in the first place. If you don't check this and the command does not exist, the program will crash. Also you should note the =getKeyDown()=, =getKeyUp()=, and =getKeyHeld()= methods. The =getKeyDown()= method will return true once, when the key is pressed down. The same is true of =getKeyUp()=. The =getKeyHeld()= method however, will return true as long as the key is held down. As an example, this could be useful for auto fire with help from a timer.
+
+* Using Our Booleans
+Now that are booleans are adjusted based on key input it is time to use them to move our entity. There are multiple ways to do this, but I will cover 4 direction movement and 8 direction movement. Beyond that it is up to you to be creative on how you use movement.
+** 4 Direction Method
+Since this method is easier and the 8 direction method is based off this one, we will cover this method first. Let's look at the code and then we will talk about what is happening:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.gameentity.Camera;
+import vortex.gameentity.Pawn;
+import vortex.input.KeyInput;
+
+
+public class CustomPawn extends Pawn{
+	
+	protected boolean left, right, up, down;
+	
+	public CustomPawn(float x, float y, float width, float height){
+		super(x, y, width, height);
+		theCamera = new Camera(this);
+		this.attachCamera(theCamera);
+		left = right = up = down = false;
+		// Assigned the speed
+		this.setSpeed(5);
+	}
+	
+	@Override
+	public void init(GameContainer gc){
+		
+	}
+	
+	@Override
+	public void update(GameContainer gc, int i){
+		
+		if(KeyInput.keyCommandExists("Move+X")){
+			if(KeyInput.get("Move+X").getKeyDown()){
+				right = true;
+			}
+			else if(KeyInput.get("Move+X").getKeyUp()){
+				right = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move-X")){
+			if(KeyInput.get("Move-X").getKeyDown()){
+				left = true;
+			}
+			else if(KeyInput.get("Move-X").getKeyUp()){
+				left = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move+Y")){
+			if(KeyInput.get("Move+Y").getKeyDown()){
+				down = true;
+			}
+			else if(KeyInput.get("Move+Y").getKeyUp()){
+				down = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move-Y")){
+			if(KeyInput.get("Move-Y").getKeyDown()){
+				up = true;
+			}
+			else if(KeyInput.get("Move-Y").getKeyUp()){
+				up = false;
+			}
+		}
+		
+		// Controls movement
+		if(right){
+			this.moveAtAngle(0);
+		}
+		else if(left){
+			this.moveAtAngle(180);
+		}
+		else if(up){
+			this.moveAtAngle(90);
+		}
+		else if(down){
+			this.moveAtAngle(270);
+		}
+		
+		if(!(left || right || up || down)){
+			this.stopMovement();
+		}
+		
+		super.update(gc, i);
+	}
+	
+	@Override
+	public void render(GameContainer gc, Graphics g){
+		super.render(gc, g);
+	}
+}
+#+END_EXAMPLE
+This is all we need for proper 4 direction movement. Note the =moveAtAngle()= method, this method represents one of the 2 ways to properly move a GameEntity in Vortex. The other method is to simply assign its vX and vY using the =setVX()= and =setVY()= methods. It is important not to mix these two methods as it may lead to weird results. 
+
+You will also notice that we have called another method in the constructor the =setSpeed()= method tells our Entity what speed to move at when using the =moveAtAngle()= method. Note that if you directly assign vX and vY it will assign the speed based on those, this is why it is not recommended to mix the 2 methods.
+
+Lastly the =stopMovement()= method is what tells the Entity to not move if none of the keys are pressed. If you leave this out, the Entity will never stop moving.
+
+** 8 Direction Method
+The above method is great in some cases, but what if we want diagonal movement? This can be achieved with a few changes to the movement logic. Look at the code and we will talk about it after:
+
+#+BEGIN_EXAMPLE
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+
+import vortex.gameentity.Camera;
+import vortex.gameentity.Pawn;
+import vortex.input.KeyInput;
+
+
+public class CustomPawn extends Pawn{
+	
+	protected boolean left, right, up, down;
+	
+	public CustomPawn(float x, float y, float width, float height){
+		super(x, y, width, height);
+		theCamera = new Camera(this);
+		this.attachCamera(theCamera);
+		left = right = up = down = false;
+		// Assigned the speed
+		this.setSpeed(5);
+	}
+	
+	@Override
+	public void init(GameContainer gc){
+		
+	}
+	
+	@Override
+	public void update(GameContainer gc, int i){
+		
+		if(KeyInput.keyCommandExists("Move+X")){
+			if(KeyInput.get("Move+X").getKeyDown()){
+				right = true;
+			}
+			else if(KeyInput.get("Move+X").getKeyUp()){
+				right = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move-X")){
+			if(KeyInput.get("Move-X").getKeyDown()){
+				left = true;
+			}
+			else if(KeyInput.get("Move-X").getKeyUp()){
+				left = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move+Y")){
+			if(KeyInput.get("Move+Y").getKeyDown()){
+				down = true;
+			}
+			else if(KeyInput.get("Move+Y").getKeyUp()){
+				down = false;
+			}
+		}
+		
+		if(KeyInput.keyCommandExists("Move-Y")){
+			if(KeyInput.get("Move-Y").getKeyDown()){
+				up = true;
+			}
+			else if(KeyInput.get("Move-Y").getKeyUp()){
+				up = false;
+			}
+		}
+		
+		// Controls movement in 1 direction
+		if(right && !(up || down)){
+			this.moveAtAngle(0);
+		}
+		else if(left && !(up || down)){
+			this.moveAtAngle(180);
+		}
+		else if(up && !(left || right)){
+			this.moveAtAngle(90);
+		}
+		else if(down && !(left || right)){
+			this.moveAtAngle(270);
+		}
+		
+		// Controls diagonal movement
+		if(right && up){
+			this.moveAtAngle(45);
+		}
+		else if(right && down){
+			this.moveAtAngle(315);
+		}
+		else if(left & up){
+			this.moveAtAngle(135);
+		}
+		else if(left & down){
+			this.moveAtAngle(235);
+		}
+		
+		if(!(left || right || up || down)){
+			this.stopMovement();
+		}
+		
+		super.update(gc, i);
+	}
+	
+	@Override
+	public void render(GameContainer gc, Graphics g){
+		super.render(gc, g);
+	}
+}
+#+END_EXAMPLE
+As you can see we have added the 4 diagonal cases. Also, we modified the previous code so that it would work with 8 direction movement. Keep in mind that if you find a better/simpler way to do this, then use it. As I stated before, there are many ways to do movement, this is just one example.
+
+With this addition we have completed 4 direction and 8 direction movement. Key input can of course be used for other purposes, but if you understood if for this is should not be hard to apply it elsewhere.
+
+* Final Exercises
+Now that we have key input, it is even clearer to see how the Camera follows the Entity. As in the last tutorial, mess around with all the different objects to get a better understanding of how they work together.
+
+* Next Steps
+For the next step we will briefly talk about Mouse Input. There will not be an example as it behaves very similar to key input.
