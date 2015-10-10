@@ -74,4 +74,4 @@ The last line adds the Camera to the list of entities for updating and rendering
 With these lines we are done, simple as that.
 
 * Next Steps
-Now that we have a Game Container, Map and Camera setup we can start Creating GameEntity objects that actually show up in the window! Yaaay! The next step is 
+Now that we have a Game Container, Map and Camera setup we can start creating GameEntity objects that actually show up in the window! Yaaay! The next step is 
