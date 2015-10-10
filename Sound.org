@@ -301,5 +301,5 @@ public class SoundTest extends GameDriver{
 #+END_EXAMPLE
 In this example pressing p when the sound is playing will pause it, pressing r will resume it and pressing s will close the sound effect. The =pauseSoundEffect()= and =resumeSoundEffect()= work just like the ones in BackgroundMusic. The =close()= method will close the stream and prevent it from playing again.
 
-*Next steps
+* Next steps
 This is the last tutorial for the moment, more will be added as development progresses.
