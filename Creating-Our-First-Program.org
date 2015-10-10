@@ -10,10 +10,10 @@ import org.newdawn.slick.Graphics;
 
 import vortex.GameDriver;
 
-public class TestGame2 extends GameDriver {
+public class TestGame extends GameDriver {
 	
 	public static void main(String[] args){
-		gameDriver = new TestGame2();
+		gameDriver = new TestGame();
 	}
 
 	@Override
@@ -43,10 +43,10 @@ import org.newdawn.slick.Graphics;
 import vortex.Game;
 import vortex.GameDriver;
 
-public class TestGame2 extends GameDriver {
+public class TestGame extends GameDriver {
 	
 	public static void main(String[] args){
-		gameDriver = new TestGame2();
+		gameDriver = new TestGame();
 		Game.setDriver(gameDriver);
 		Game.initGame("Test Game");
 		Game.setGameWindowSize(650, 500);
@@ -81,10 +81,10 @@ import org.newdawn.slick.Graphics;
 import vortex.Game;
 import vortex.GameDriver;
 
-public class TestGame2 extends GameDriver {
+public class TestGame extends GameDriver {
 	
 	public static void main(String[] args){
-		gameDriver = new TestGame2();
+		gameDriver = new TestGame();
 		Game.setDriver(gameDriver);
 		Game.initGame("Test Game");
 		Game.setGameWindowSize(650, 500);
