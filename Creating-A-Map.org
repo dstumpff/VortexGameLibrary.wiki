@@ -70,4 +70,4 @@ This is all the code required to create a map and tell the game container to use
 There are different types of maps available such as a Tilemap. There will be a tutorial of how to create a Tilemap later. In the mean time you can look through the Javadoc to get an idea of how to use one. You should also be able to view the source from the Vortex jar directly. You can not edit the code however.
 
 * Next Steps
-The next step is to
+The next step is [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-A-Camera][Creating A Camera]]
