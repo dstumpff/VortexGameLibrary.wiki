@@ -1,0 +1,106 @@
+* Prerequisite Tutorials
++ Getting Started Tutorials
++ [[https://github.com/dstumpff/VortexGameLibrary/wiki/What-Are-GameEntities%3F][What Are GameEntities?]]
++ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-A-Custom-GameEntity][Creating A Custom GameEntity]]
++ [[https://github.com/dstumpff/VortexGameLibrary/wiki/Keyboard-Input][Keyboard Input]]
+
+* Summary
+This tutorial will cover how to use mouse input in Vortex. Mouse input behaves much like key input except with the mouse (Who knew?). Mouse input is handled through MouseInputCommands.
+
+* MouseInputCommand
+The MouseInputCommand allow you to associate one of the mouse's buttons with a command. This command will be stored as a string for lookup later, just like KeyInputCommands. The MouseInputCommand can tell if the button is pressed, released or held just like KeyInputCommands, but it can also tell you where it was pressed, released, or held.
+
+* A Simple Example
+Since input has been talked about in depth in [[https://github.com/dstumpff/VortexGameLibrary/wiki/Keyboard-Input][Keyboard Input]] we will go through a simple example to demonstrate it:
+
+#+BEGIN_EXAMPLE
+import java.util.ArrayList;
+
+import org.newdawn.slick.GameContainer;
+import org.newdawn.slick.Graphics;
+import org.newdawn.slick.Input;
+
+import vortex.Game;
+import vortex.GameDriver;
+import vortex.gameentity.Camera;
+import vortex.gameentity.Map;
+import vortex.gameentity.Pawn;
+import vortex.gameentity.map.BasicMap;
+import vortex.input.MouseInput;
+import vortex.GameEntity;
+
+
+public class TestGame extends GameDriver{
+	
+	private ArrayList<GameEntity> entities = new ArrayList<GameEntity>();
+	
+	private Map gameMap;
+	private Camera gameCamera;
+	private Pawn testPawn;
+	private CustomPawn cusPawn;
+	
+	public static void main(String[] args){
+		gameDriver = new TestGame();
+		Game.setDriver(gameDriver);
+		Game.initGame("Test Game");
+		Game.setGameWindowSize(650, 500);
+		Game.getAppGameContainer().setShowFPS(true);
+		Game.getAppGameContainer().setTargetFrameRate(60);
+		Game.start();
+	}
+
+	@Override
+	public void init(GameContainer gc) {
+		gameMap = new BasicMap(800, 800);
+		Game.setGameMap(gameMap);
+		
+		gameCamera = new Camera(gameMap);
+		Game.setGameCamera(gameCamera);
+		
+		testPawn = new Pawn(200, 300, 50, 50);
+		testPawn.setShape("Rectangle");
+		
+		cusPawn = new CustomPawn(200, 200, 50, 50);
+		cusPawn.setShape("Ellipse");
+		Game.setGameCamera(cusPawn.getCamera());
+		 
+		// Added MouseInputCommand associated with the Left button
+		MouseInput.addMouseInputCommand("Press", Input.MOUSE_LEFT_BUTTON, 15);
+		
+		entities.add(gameMap);
+		entities.add(gameCamera);
+		entities.add(testPawn);
+		entities.add(cusPawn);
+	}
+
+	@Override
+	public void update(GameContainer gc, int i) {
+		for(int j = 0; j < entities.size(); j++){
+			entities.get(j).update(gc, i);
+		}
+		
+		// Prints out where it was pressed and what value it stored
+		if(MouseInput.get("Press").getButtonDown()){
+			System.out.print("Mouse button pressed at: (");
+			System.out.print(MouseInput.get("Press").getX() + ", ");
+			System.out.println(MouseInput.get("Press").getY() + ")");
+			System.out.print("With value: ");
+			System.out.println(MouseInput.get("Press").getValue());
+		}
+		
+	}
+
+	@Override
+	public void render(GameContainer gc, Graphics g) {
+		for(int i = 0; i < entities.size(); i++){
+			entities.get(i).render(gc, g);
+		}
+	}
+}
+#+END_EXAMPLE
+You can see that the =getX()= and =getY()= methods tell you what pixel the cursor was at when the command fired. The =getValue()= method will return the value given when you created the InputCommand. This method is also available in KeyInputCommands.
+
+That is the basics of mouse input in Vortex. Note that currently it may not work well with adjusting the x and y values with the Camera. For this reason, I suggest only using it for simple events like firing, that don't depend on where it was pressed, until this is improved.
+
+* Next Steps
+The next topic to cover is Sound.
