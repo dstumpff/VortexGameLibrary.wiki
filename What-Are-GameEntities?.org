@@ -103,4 +103,4 @@ With this, we can now see a rectangle drawn to the screen. Hurray!
 Now that our map is bigger than our visible window. Try messing around with the Camera offsets and the position of the Pawn Entity. Attempt to determine if the Entity will be visible with the current values or not. Remember that the camera is constrained to the map and therefore will not display an area outside of the map. Also feel free to increase or decrease the size of the map and guess how it will look.
 
 * Next Steps
-The next step will focus on keyboard input. This tutorial will be written shortly.
+The next step will focus on 
