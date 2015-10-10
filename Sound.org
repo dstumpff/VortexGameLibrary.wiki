@@ -1,0 +1,8 @@
+* Prerequisite Tutorials
++ None
+
+* Summary
+Sound is very important to most any game. Vortex allows for easy use of sound in you project. There are 2 types of Sound in Vortex, the background music and individual sound effects. This tutorial will cover both and give examples of how to use them.
+
+* Background Music
+To setup sound in Vortex it is best to create a Source Folder in you project workspace. In Eclipse you can do this  like so: right click the project->New->Source Folder. I suggest naming it sound and then click ok. You will need to import sound clips into this source folder by right clicking the project->Import->General->File System. Then add any files you wish into this folder. Some demo files are provided in VortexGameEngine/sound
