@@ -60,7 +60,7 @@ public class TestGame extends GameDriver{
 	}
 }
 #+END_EXAMPLE
-As you can see we have created an ArrayList of GameEntities. We will go over what a GameEntity is in more detail in a later tutorial, but it should be noted that a Map is a GameEntity. The advantage of using a list to store our GameEntities is that we will not have to add each GameEntity into the render() and update() methods by hand. When we add a GameEntity to the list, it will be updated and rendered automatically.
+As you can see we have created an ArrayList of GameEntities. We will go over what a GameEntity is in more detail in a later tutorial, but it should be noted that a Map is a GameEntity. Also, it is important that the map is added to the list before any other entities. The advantage of using a list to store our GameEntities is that we will not have to add each GameEntity into the render() and update() methods by hand. When we add a GameEntity to the list, it will be updated and rendered automatically.
 
 Let's dissect the rest of the lines we added. =gameMap = new BasicMap(650, 500)= creates our map at the location (0,0) with width = 650 and height = 500. =Game.setGameMap(gameMap)= tells the Game Container that we want gameMap to be the map used by our game. This is important and must be set or the program will crash. =entities.add(gameMap)= will add the map into the list of Entities. This allows it to be rendered and updated by the code in update() and render().
 
