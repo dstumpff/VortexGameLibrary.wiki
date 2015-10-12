@@ -7,7 +7,7 @@ Sound is very important to most any game. Vortex allows for easy use of sound in
 * Background Music
 To setup sound in Vortex it is best to create a Source Folder in you project workspace. In Eclipse you can do this  like so: right click the project->New->Source Folder. I suggest naming it sound and then click ok. You will need to import sound clips into this source folder by right clicking the source folder->Import->General->File System. Then add any files you wish into this folder. Some demo files are provided in VortexGameEngine/sound folder.
 
-The background music in Java supports mp3 files.
+The background music in Vortex supports mp3 files.
 
 Once you have your sound files imported loading them into your project is very simple. Here is some example code:
 #+BEGIN_EXAMPLE
