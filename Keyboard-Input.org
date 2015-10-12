@@ -212,7 +212,7 @@ public class CustomPawn extends Pawn{
 	}
 }
 #+END_EXAMPLE
-Note that we are checking if each command exists before checking anything else. This is not necessary, but it is recommended in case you spell the command wrong or you forgot to create it in the first place. If you don't check this and the command does not exist, the program will crash. Also you should note the =getKeyDown()=, =getKeyUp()=, and =getKeyHeld()= methods. The =getKeyDown()= method will return true once, when the key is pressed down. The same is true of =getKeyUp()=. The =getKeyHeld()= method however, will return true as long as the key is held down. As an example, this could be useful for auto fire with help from a timer.
+Note that we are checking if each command exists before checking anything else. This is not necessary, but it is recommended in case you spell the command wrong or you forgot to create it in the first place. If you don't check this and the command does not exist, the program will crash. Also you should note the =getKeyDown()=, =getKeyUp()=, and =getKeyHeld()= methods. The =getKeyDown()= method will return true once, when the key is pressed down. The =getKeyUp()= method returns once, when the key is released. The =getKeyHeld()= method however, will return true as long as the key is held down. As an example, this could be useful for auto fire with help from a timer.
 
 * Using Our Booleans
 Now that are booleans are adjusted based on key input it is time to use them to move our entity. There are multiple ways to do this, but I will cover 4 direction movement and 8 direction movement. Beyond that it is up to you to be creative on how you use movement.
