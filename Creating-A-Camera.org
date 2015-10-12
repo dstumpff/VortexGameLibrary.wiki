@@ -69,7 +69,7 @@ The first new line created, =gameCamera = new Camera(gameMap)= creates a Camera 
 
 The next line sets the Game Camera to the Camera we created. The Game Camera is the Camera that our view is based off. Whenever you want to see the perspective of a Camera you must use the =Game.setGameCamera()= method and pass it your Camera.
 
-The last line adds the Camera to the list of entities for updating and rendering. (Although a Camera renders nothing by default). The updating is how the Camera keeps in sync with its GameEntity. A Camera should always be updated every frame unless you do not want to that Camera to keep in sync.
+The last line adds the Camera to the list of entities for updating and rendering. (Although a Camera renders nothing by default). The updating is how the Camera keeps in sync with its GameEntity. A Camera should always be updated every frame. If you wish to de-sync your camera there are methods for both horizontal and vertical syncing. Simply call the =syncHorizontalMovement()= and =syncVerticalMovement()= methods and pass true or false.
 
 With these lines we are done, simple as that.
 
