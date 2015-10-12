@@ -84,7 +84,7 @@ public class CustomPawn extends Pawn{
 #+END_EXAMPLE
 This helps illustrate that the update and render methods are called every frame. This behavior will move the x position of the Entity by 5 every 30 frames. Keep in mind that this is regardless of frame rate, but changing frame rate will change how quick or slow it moves. For instance if we were at 60 fps, then the Entity would move 5 pixels every 1/2 second.
 
-Also note where we called the =super.update(gc, i)= method after our code. In native java we would call this at the beginning of the method, however for GameEntities it is essential that we call it after creating our custom code or the Entity may not work properly. This will take some getting used to, but it's consistent throughout. This also applies the the render method if we add custom render code.
+Also note how we called the =super.update(gc, i)= method after our code. Generally, in native java we would call this at the beginning of the method, however for GameEntities it is essential that we call it after creating our custom code or the Entity may not work properly. This may take some getting used to, but it's consistent throughout. This also applies to the render method if we add custom render code.
 
 * Create An Instance
 Now that we have our CustomEntity defined we will want to use it in our game. To do this we will need to create an instance in our main code and add it to our list of entities. Below is sample code:
