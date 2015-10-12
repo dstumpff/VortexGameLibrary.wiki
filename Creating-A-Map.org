@@ -3,7 +3,7 @@
 + [[https://github.com/dstumpff/VortexGameLibrary/wiki/Creating-Our-First-Program][Creating Our First Program]]
 
 * Summary
-This tutorial will teach you how to create a Map in the Vortex Game Library. A Map object is required for a Vortex game to work properly. To take full advantage of entities you should have a Map. Note that a basic map will not render anything, but it acts as your current scene and is required to use objects such as the Camera.
+This tutorial will teach you how to create a Map in the Vortex Game Library. A Map object is required for a Vortex game to work properly. To take full advantage of this library you should have a Map. Note that a basic map will not render anything, but it acts as your current scene and is required to use objects such as the Camera.
 
 * Create A Map Object
 The below code will show how to create a BasicMap:
