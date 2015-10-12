@@ -316,7 +316,7 @@ This is all we need for proper 4 direction movement. Note the =moveAtAngle()= me
 
 You will also notice that we have called another method in the constructor the =setSpeed()= method tells our Entity what speed to move at when using the =moveAtAngle()= method. Note that if you directly assign vX and vY it will assign the speed based on those, this is why it is not recommended to mix the 2 methods.
 
-Lastly the =stopMovement()= method is what tells the Entity to not move if none of the keys are pressed. If you leave this out, the Entity will never stop moving.
+Lastly the =stopMovement()= method is what tells the Entity to stop moving if none of the keys are pressed. If you leave this out, the Entity will never stop moving.
 
 ** 8 Direction Method
 The above method is great in some cases, but what if we want diagonal movement? This can be achieved with a few changes to the movement logic. Look at the code and we will talk about it after:
