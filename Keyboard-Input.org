@@ -430,7 +430,7 @@ public class CustomPawn extends Pawn{
 #+END_EXAMPLE
 As you can see we have added the 4 diagonal cases. Also, we modified the previous code so that it would work with 8 direction movement. Keep in mind that if you find a better/simpler way to do this, then use it. As I stated before, there are many ways to do movement, this is just one example.
 
-With this addition we have completed 4 direction and 8 direction movement. Key input can of course be used for other purposes, but if you understood if for this is should not be hard to apply it elsewhere.
+With this addition we have completed 4 direction and 8 direction movement. Key input can of course be used for other purposes, but if you understood it for this it should not be hard to apply it elsewhere.
 
 * Final Exercises
 Now that we have key input, it is even clearer to see how the Camera follows the Entity. As in the last tutorial, mess around with all the different objects to get a better understanding of how they work together.
