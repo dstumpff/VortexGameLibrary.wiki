@@ -67,7 +67,7 @@ public class TestGame extends GameDriver{
 #+END_EXAMPLE
 The first new line created, =gameCamera = new Camera(gameMap)= creates a Camera that is centered on the GameEntity given, in this case gameMap. So in this context, gameCamera is a Camera that is centered on the map. You can also center the Camera on an offset of the GameEntity like this =gameCamera = new Camera(gameMap, 50, 50)=. This would create a Camera and center it on the center of the map plus 50 in the x and y position. However, all Camera objects are restricted to the Game Map's bounds. So if we set an offset in this example nothing would happen as the map is the same size as the game window.
 
-The next line sets the Game Camera to the Camera we created. The Game Camera is the Camera that our view is based off. Whenever you want to see the perspective of a Camera you must set the Game Camera equal to that Camera.
+The next line sets the Game Camera to the Camera we created. The Game Camera is the Camera that our view is based off. Whenever you want to see the perspective of a Camera you must use the =Game.setGameCamera()= method and pass it your Camera.
 
 The last line adds the Camera to the list of entities for updating and rendering. (Although a Camera renders nothing by default). The updating is how the Camera keeps in sync with its GameEntity. A Camera should always be updated every frame unless you do not want to that Camera to keep in sync.
 
