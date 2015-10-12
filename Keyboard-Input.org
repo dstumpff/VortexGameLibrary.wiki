@@ -436,4 +436,4 @@ With this addition we have completed 4 direction and 8 direction movement. Key i
 Now that we have key input, it is even clearer to see how the Camera follows the Entity. As in the last tutorial, mess around with all the different objects to get a better understanding of how they work together.
 
 * Next Steps
-For the next step we will briefly talk about Mouse Input. There will not be an example as it behaves very similar to key input.
+For the next step we will briefly talk about [[https://github.com/dstumpff/VortexGameLibrary/wiki/Mouse-Input][Mouse Input]]. The example will be very simple as it behaves very similar to key input.
